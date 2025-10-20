@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Men's Collection - Exquisite Clothing</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #000000;
+      --accent: #f1c40f;
+      --light: #ffffff;
+      --dark: #111111;
+      --gray: #666666;
+      --light-gray: #f5f5f5;
+    }
+    
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: var(--light);
+      color: var(--primary);
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* Navbar */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 3rem;
+      background: var(--primary);
+      color: var(--light);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    nav a {
+      color: var(--light);
+      text-decoration: none;
+      transition: color 0.3s ease;
+      font-weight: 500;
+      position: relative;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background-color: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .cart-icon {
+      position: relative;
+      cursor: pointer;
+      font-size: 1.5rem;
+      transition: transform 0.3s ease;
+    }
+
+    .cart-icon:hover {
+      transform: scale(1.1);
+    }
+
+    .cart-count {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      background: #e74c3c;
+      color: white;
+      border-radius: 50%;
+      font-size: 0.8rem;
+      padding: 2px 6px;
+      font-weight: 600;
+    }
+
+    /* Page Header */
+    .page-header {
+       background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.8)), 
+                  url("https://cdn3.me-qr.com/constructor/user/1049019/1760950794.jpg") center/cover no-repeat;
+       height: 40vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: var(--light);
+      padding: 0 20px;
+    }
+
+    .page-header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+      letter-spacing: 1px;
+    }
+
+    .page-header p {
+      font-size: 1.2rem;
+      color: #ecf0f1;
+      max-width: 600px;
+    }
+
+    /* Filters */
+    .filters {
+      padding: 30px 0;
+      background: var(--light-gray);
+    }
+
+    .filter-options {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      background: var(--light);
+      color: var(--primary);
+      border: 1px solid #ddd;
+      padding: 8px 20px;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--primary);
+      color: var(--light);
+      border-color: var(--primary);
+    }
+
+    /* Collection Grid */
+    .collection {
+      padding: 60px 40px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 60px;
+      font-weight: 700;
+      font-size: 2.5rem;
+      color: var(--primary);
+      position: relative;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      width: 80px;
+      height: 4px;
+      background: var(--accent);
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+    }
+
+    .product-card {
+      background: var(--light);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--accent);
+      color: var(--primary);
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      z-index: 2;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .product-card:hover .product-img {
+      transform: scale(1.05);
+    }
+
+    .product-info {
+      padding: 20px;
+    }
+
+    .product-category {
+      color: var(--gray);
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .product-name {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .product-price {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .current-price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .original-price {
+      font-size: 1rem;
+      color: var(--gray);
+      text-decoration: line-through;
+    }
+
+    .product-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .add-to-cart {
+      background: var(--primary);
+      color: var(--light);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+      cursor: pointer;
+      flex: 1;
+      margin-right: 10px;
+    }
+
+    .add-to-cart:hover {
+      background: var(--accent);
+      color: var(--primary);
+    }
+
+    .wishlist-btn {
+      background: none;
+      border: 1px solid #ddd;
+      color: var(--gray);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .wishlist-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Cart Sidebar */
+    .cart-sidebar {
+      position: fixed;
+      top: 0;
+      right: -400px;
+      width: 380px;
+      height: 100vh;
+      background: var(--light);
+      box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+      padding: 25px;
+      transition: right 0.4s ease;
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-sidebar.active {
+      right: 0;
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .cart-header h2 {
+      margin: 0;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .close-cart {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: var(--gray);
+      transition: color 0.3s ease;
+    }
+
+    .close-cart:hover {
+      color: var(--primary);
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      margin-bottom: 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 15px;
+    }
+
+    .cart-item img {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      padding-left: 15px;
+    }
+
+    .cart-item-name {
+      margin: 0;
+      font-weight: 500;
+      font-size: 1rem;
+    }
+
+    .cart-item-price {
+      margin: 5px 0 0;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: #e74c3c;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .remove-btn:hover {
+      transform: scale(1.2);
+    }
+
+    .cart-footer {
+      border-top: 1px solid #eee;
+      padding-top: 20px;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      font-weight: 600;
+      font-size: 1.2rem;
+    }
+
+    .checkout-btn {
+      background: var(--primary);
+      color: var(--light);
+      width: 100%;
+      padding: 12px;
+      border-radius: 30px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .checkout-btn:hover {
+      background: var(--accent);
+      color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    .empty-cart {
+      text-align: center;
+      color: var(--gray);
+      padding: 40px 0;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--primary);
+      color: var(--light);
+      padding: 40px 0 20px;
+      text-align: center;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .footer-logo {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .footer-links a {
+      color: var(--light);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .copyright {
+      color: #aaa;
+      font-size: 0.9rem;
+      margin-top: 20px;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      nav {
+        padding: 1rem;
+      }
+      
+      .logo {
+        font-size: 1.5rem;
+      }
+      
+      .page-header h1 {
+        font-size: 2.2rem;
+      }
+      
+      .page-header p {
+        font-size: 1rem;
+      }
+      
+      .collection {
+        padding: 40px 20px;
+      }
+      
+      .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+      
+      .cart-sidebar {
+        width: 320px;
+      }
+      
+      .footer-links {
+        flex-direction: column;
+        gap: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav>
+    <a href="#" class="logo">Exquisite Clothing</a>
+    
+      <i class="bi bi-cart3 cart-icon" id="cartBtn">
+        <span class="cart-count" id="cartCount">0</span>
+      </i>
+    </div>
+  </nav>
+
+  <!-- Page Header -->
+  <section class="page-header">
+    <h1>Men's Collection</h1>
+    <p>Discover premium menswear crafted for the modern gentleman</p>
+  </section>
+
+  <!-- Filters -->
+  <section class="filters">
+    <div class="container">
+      <div class="filter-options">
+        <button class="filter-btn active" data-filter="all">All Products</button>
+        <button class="filter-btn" data-filter="shirts">Shirts</button>
+        <button class="filter-btn" data-filter="trousers">Trousers</button>
+        <button class="filter-btn" data-filter="outerwear">Outerwear</button>
+        <button class="filter-btn" data-filter="shoes">Footwear</button>
+        <button class="filter-btn" data-filter="accessories">Accessories</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collection Grid -->
+  <section class="collection">
+    <div class="container">
+      <h2 class="section-title">Premium Menswear</h2>
+      
+      <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card" data-category="shirts">
+          <div class="product-badge">New</div>
+          <img src="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80" alt="Classic White Shirt" class="product-img">
+          <div class="product-info">
+            <div class="product-category">Shirts</div>
+            <h3 class="product-name">Classic White Shirt</h3>
+            <div class="product-price">
+              <span class="current-price">KES 2,800</span>
+            </div>
+            <p>Premium cotton dress shirt with a modern fit</p>
+            <div class="product-actions">
+              <button class="add-to-cart" data-name="Classic White Shirt" data-price="2800" data-img="https://images.unsplash.com/photo-1596755094514-f87e34085b2c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=688&q=80">Add to Cart</button>
+              <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="product-card" data-category="trousers">
+          <div class="product-badge">Bestseller</div>
+          <img src="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=697&q=80" alt="Slim Fit Chinos" class="product-img">
+          <div class="product-info">
+            <div class="product-category">Trousers</div>
+            <h3 class="product-name">Slim Fit Chinos</h3>
+            <div class="product-price">
+              <span class="current-price">KES 3,200</span>
+              <span class="original-price">KES 3,800</span>
+            </div>
+            <p>Versatile chinos with a modern slim fit</p>
+            <div class="product-actions">
+              <button class="add-to-cart" data-name="Slim Fit Chinos" data-price="3200" data-img="https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=697&q=80">Add to Cart</button>
+              <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="product-card" data-category="outerwear">
+          <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Leather Jacket" class="product-img">
+          <div class="product-info">
+            <div class="product-category">Outerwear</div>
+            <h3 class="product-name">Classic Leather Jacket</h3>
+            <div class="product-price">
+              <span class="current-price">KES 12,500</span>
+            </div>
+            <p>Premium genuine leather jacket with a timeless design</p>
+            <div class="product-actions">
+              <button class="add-to-cart" data-name="Classic Leather Jacket" data-price="12500" data-img="https://images.unsplash.com/photo-1551028719-00167b16eac5?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80">Add to Cart</button>
+              <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 4 -->
+        <div class="product-card" data-category="shoes">
+          <div class="product-badge">Limited</div>
+          <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=812&q=80" alt="Premium Sneakers" class="product-img">
+          <div class="product-info">
+            <div class="product-category">Footwear</div>
+            <h3 class="product-name">Premium White Sneakers</h3>
+            <div class="product-price">
+              <span class="current-price">KES 6,500</span>
+            </div>
+            <p>Handcrafted leather sneakers with premium comfort</p>
+            <div class="product-actions">
+              <button class="add-to-cart" data-name="Premium White Sneakers" data-price="6500" data-img="https://images.unsplash.com/photo-1549298916-b41d501d3772?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=812&q=80">Add to Cart</button>
+              <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 5 -->
+        <div class="product-card" data-category="shirts">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Casual Blue Shirt" class="product-img">
+          <div class="product-info">
+            <div class="product-category">Shirts</div>
+            <h3 class="product-name">Casual Blue Shirt</h3>
+            <div class="product-price">
+              <span class="current-price">KES 2,500</span>
+              <span class="original-price">KES 3,000</span>
+            </div>
+            <p>Comfortable casual shirt perfect for everyday wear</p>
+            <div class="product-actions">
+              <button class="add-to-cart" data-name="Casual Blue Shirt" data-price="2500" data-img="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80">Add to Cart</button>
+              <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 6 -->
+        <div class="product-card" data-category="trousers">
+          <img src="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80" alt="Formal Trousers" class="product-img">
+          <div class="product-info">
+            <div class="product-category">Trousers</div>
+            <h3 class="product-name">Formal Wool Trousers</h3>
+            <div class="product-price">
+              <span class="current-price">KES 4,200</span>
+            </div>
+            <p>Elegant wool trousers for formal occasions</p>
+            <div class="product-actions">
+              <button class="add-to-cart" data-name="Formal Wool Trousers" data-price="4200" data-img="https://images.unsplash.com/photo-1473966968600-fa801b869a1a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=774&q=80">Add to Cart</button>
+              <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 7 -->
+        <div class="product-card" data-category="outerwear">
+          <div class="product-badge">Sale</div>
+          <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80" alt="Denim Jacket" class="product-img">
+          <div class="product-info">
+            <div class="product-category">Outerwear</div>
+            <h3 class="product-name">Vintage Denim Jacket</h3>
+            <div class="product-price">
+              <span class="current-price">KES 5,800</span>
+              <span class="original-price">KES 7,200</span>
+            </div>
+            <p>Classic denim jacket with a vintage wash</p>
+            <div class="product-actions">
+              <button class="add-to-cart" data-name="Vintage Denim Jacket" data-price="5800" data-img="https://images.unsplash.com/photo-1539533018447-63fcce2678e6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=870&q=80">Add to Cart</button>
+              <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 8 -->
+        <div class="product-card" data-category="shoes">
+          <img src="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=764&q=80" alt="Formal Shoes" class="product-img">
+          <div class="product-info">
+            <div class="product-category">Footwear</div>
+            <h3 class="product-name">Oxford Leather Shoes</h3>
+            <div class="product-price">
+              <span class="current-price">KES 7,800</span>
+            </div>
+            <p>Handcrafted oxford shoes for formal occasions</p>
+            <div class="product-actions">
+              <button class="add-to-cart" data-name="Oxford Leather Shoes" data-price="7800" data-img="https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=764&q=80">Add to Cart</button>
+              <button class="wishlist-btn"><i class="bi bi-heart"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cart Sidebar -->
+  <div class="cart-sidebar" id="cartSidebar">
+    <div class="cart-header">
+      <h2>Your Cart</h2>
+      <button class="close-cart" id="closeCart">&times;</button>
+    </div>
+    <div class="cart-items" id="cartItems">
+      <!-- Cart items will be added here dynamically -->
+    </div>
+    <div class="cart-footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span>KES <span id="cartTotal">0</span></span>
+      </div>
+      <button class="checkout-btn">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-logo">Exquisite Clothing</div>
+      <div class="footer-links">
+        <a href="#">Home</a>
+        <a href="#">Men's Collection</a>
+        <a href="#">Women's Collection</a>
+        <a href="#">About</a>
+        <a href="#">Contact</a>
+      </div>
+      <p class="copyright">&copy; 2025 Exquisite Clothing. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const cartBtn = document.getElementById("cartBtn");
+    const cartSidebar = document.getElementById("cartSidebar");
+    const closeCart = document.getElementById("closeCart");
+    const cartItemsContainer = document.getElementById("cartItems");
+    const cartCount = document.getElementById("cartCount");
+    const cartTotal = document.getElementById("cartTotal");
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const productCards = document.querySelectorAll('.product-card');
+
+    let cart = [];
+
+    // Add to cart functionality
+    document.querySelectorAll(".add-to-cart").forEach(button => {
+      button.addEventListener("click", () => {
+        const name = button.getAttribute("data-name");
+        const price = parseInt(button.getAttribute("data-price"));
+        const img = button.getAttribute("data-img");
+
+        const item = { name, price, img };
+        cart.push(item);
+        updateCart();
+        
+        // Show cart sidebar when item is added
+        cartSidebar.classList.add("active");
+        
+        // Add animation feedback
+        const originalText = button.textContent;
+        button.textContent = "Added!";
+        button.style.background = "#27ae60";
+        setTimeout(() => {
+          button.textContent = originalText;
+          button.style.background = "";
+        }, 1500);
+      });
+    });
+
+    // Update cart display
+    function updateCart() {
+      cartItemsContainer.innerHTML = "";
+      let total = 0;
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = '<div class="empty-cart">Your cart is empty</div>';
+      } else {
+        cart.forEach((item, index) => {
+          total += item.price;
+          const div = document.createElement("div");
+          div.classList.add("cart-item");
+          div.innerHTML = `
+            <img src="${item.img}" alt="${item.name}">
+            <div class="cart-item-info">
+              <p class="cart-item-name">${item.name}</p>
+              <p class="cart-item-price">KES ${item.price}</p>
+            </div>
+            <button class="remove-btn" onclick="removeItem(${index})">&times;</button>
+          `;
+          cartItemsContainer.appendChild(div);
+        });
+      }
+
+      cartTotal.textContent = total;
+      cartCount.textContent = cart.length;
+    }
+
+    // Remove item from cart
+    function removeItem(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    // Toggle cart sidebar
+    cartBtn.addEventListener("click", () => {
+      cartSidebar.classList.add("active");
+    });
+
+    closeCart.addEventListener("click", () => {
+      cartSidebar.classList.remove("active");
+    });
+
+    // Close cart when clicking outside
+    document.addEventListener('click', (event) => {
+      if (!cartSidebar.contains(event.target) && !cartBtn.contains(event.target)) {
+        cartSidebar.classList.remove('active');
+      }
+    });
+
+    // Filter functionality
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        // Remove active class from all buttons
+        filterBtns.forEach(b => b.classList.remove('active'));
+        // Add active class to clicked button
+        btn.classList.add('active');
+        
+        const filter = btn.getAttribute('data-filter');
+        
+        productCards.forEach(card => {
+          if (filter === 'all' || card.getAttribute('data-category') === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Initialize cart
+    updateCart();
+  </script>
+</body>
+</html>
